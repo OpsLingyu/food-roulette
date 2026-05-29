@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🗽 纽约美食轮盘</title>
+<title>🗽 NYC Food Roulette</title>
 <link rel="manifest" href="#" />
 <meta name="theme-color" content="#0a0a0a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="美食轮盘">
+<meta name="apple-mobile-web-app-title" content="Food Roulette">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap');
- 
+
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
- 
+
   :root {
     --bg: #0a0a0a;
     --surface: #141414;
@@ -25,7 +25,7 @@
     --accent: #e8d5a3;
     --radius: 16px;
   }
- 
+
   html, body {
     height: 100%;
     background: var(--bg);
@@ -34,7 +34,7 @@
     font-weight: 400;
     -webkit-font-smoothing: antialiased;
   }
- 
+
   body {
     display: flex;
     flex-direction: column;
@@ -42,12 +42,12 @@
     min-height: 100vh;
     padding: 2rem 1.25rem 3rem;
   }
- 
+
   header {
     text-align: center;
     margin-bottom: 2.5rem;
   }
- 
+
   header h1 {
     font-family: 'Instrument Serif', serif;
     font-size: clamp(28px, 6vw, 40px);
@@ -56,19 +56,19 @@
     color: var(--text);
     line-height: 1.1;
   }
- 
+
   header h1 em {
     font-style: italic;
     color: var(--accent);
   }
- 
+
   header p {
     margin-top: 8px;
     font-size: 13px;
     color: var(--text-muted);
     letter-spacing: 0.04em;
   }
- 
+
   .wheel-section {
     display: flex;
     flex-direction: column;
@@ -77,13 +77,13 @@
     width: 100%;
     max-width: 360px;
   }
- 
+
   .wheel-wrap {
     position: relative;
     width: min(320px, 88vw);
     height: min(320px, 88vw);
   }
- 
+
   .wheel-wrap::before {
     content: '';
     position: absolute;
@@ -92,14 +92,14 @@
     background: radial-gradient(circle, rgba(232,213,163,0.06) 0%, transparent 70%);
     pointer-events: none;
   }
- 
+
   canvas {
     width: 100%;
     height: 100%;
     border-radius: 50%;
     display: block;
   }
- 
+
   .pointer {
     position: absolute;
     top: -16px;
@@ -112,7 +112,7 @@
     filter: drop-shadow(0 0 8px rgba(232,213,163,0.6));
     z-index: 10;
   }
- 
+
   .spin-btn {
     width: 100%;
     max-width: 360px;
@@ -131,7 +131,7 @@
   .spin-btn:hover { background: #f0e0b0; transform: translateY(-1px); }
   .spin-btn:active { transform: scale(0.98); }
   .spin-btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
- 
+
   /* Modal */
   .overlay {
     display: none;
@@ -146,7 +146,7 @@
     padding: 1rem;
   }
   .overlay.show { display: flex; }
- 
+
   .modal {
     background: var(--surface);
     border: 1px solid var(--border-hover);
@@ -156,25 +156,25 @@
     max-width: 400px;
     animation: slideUp 0.35s cubic-bezier(0.16,1,0.3,1);
   }
- 
+
   @keyframes slideUp {
     from { transform: translateY(40px); opacity: 0; }
     to { transform: translateY(0); opacity: 1; }
   }
- 
+
   .modal-top {
     display: flex;
     align-items: flex-start;
     gap: 14px;
     margin-bottom: 1.25rem;
   }
- 
+
   .modal-emoji {
     font-size: 40px;
     line-height: 1;
     flex-shrink: 0;
   }
- 
+
   .modal-info h2 {
     font-family: 'Instrument Serif', serif;
     font-size: 26px;
@@ -182,14 +182,14 @@
     color: var(--text);
     line-height: 1.1;
   }
- 
+
   .modal-info .hood {
     font-size: 12px;
     color: var(--text-muted);
     margin-top: 4px;
     letter-spacing: 0.03em;
   }
- 
+
   .dishes-row {
     background: rgba(255,255,255,0.04);
     border: 1px solid var(--border);
@@ -197,7 +197,7 @@
     padding: 12px 14px;
     margin-bottom: 1.25rem;
   }
- 
+
   .dishes-label {
     font-size: 10px;
     letter-spacing: 0.1em;
@@ -205,13 +205,13 @@
     text-transform: uppercase;
     margin-bottom: 6px;
   }
- 
+
   .dishes-list {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
   }
- 
+
   .dish-tag {
     font-size: 12px;
     padding: 4px 10px;
@@ -220,13 +220,13 @@
     border: 1px solid rgba(232,213,163,0.2);
     color: var(--accent);
   }
- 
+
   .modal-btns {
     display: flex;
     flex-direction: column;
     gap: 8px;
   }
- 
+
   .btn-primary {
     padding: 13px;
     font-family: 'DM Sans', sans-serif;
@@ -241,7 +241,7 @@
   }
   .btn-primary:hover { background: #f0e0b0; }
   .btn-primary:active { transform: scale(0.98); }
- 
+
   .btn-secondary {
     padding: 12px;
     font-family: 'DM Sans', sans-serif;
@@ -254,7 +254,7 @@
     transition: border-color 0.15s, background 0.15s;
   }
   .btn-secondary:hover { background: rgba(255,255,255,0.05); }
- 
+
   .btn-ghost {
     padding: 10px;
     font-family: 'DM Sans', sans-serif;
@@ -266,7 +266,7 @@
     text-decoration: underline;
     text-underline-offset: 3px;
   }
- 
+
   footer {
     margin-top: 3rem;
     font-size: 11px;
@@ -277,20 +277,20 @@
 </style>
 </head>
 <body>
- 
+
 <header>
-  <h1>纽约<em>美食</em>轮盘</h1>
-  <p>WHAT TO EAT IN NYC TODAY</p>
+  <h1 id="headerTitle"></h1>
+  <p id="headerSub"></p>
 </header>
- 
+
 <div class="wheel-section">
   <div class="wheel-wrap">
     <div class="pointer"></div>
     <canvas id="wheel"></canvas>
   </div>
-  <button class="spin-btn" id="spinBtn" onclick="spin()">🎲 今天吃什么</button>
+  <button class="spin-btn" id="spinBtn" onclick="spin()"></button>
 </div>
- 
+
 <div class="overlay" id="overlay">
   <div class="modal">
     <div class="modal-top">
@@ -301,51 +301,131 @@
       </div>
     </div>
     <div class="dishes-row">
-      <div class="dishes-label">必吃推荐</div>
+      <div class="dishes-label" id="dishesLabel"></div>
       <div class="dishes-list" id="mDishes"></div>
     </div>
     <div class="modal-btns">
-      <button class="btn-primary" onclick="openMap()">📍 在地图上找餐厅</button>
-      <button class="btn-secondary" onclick="closeModal()">↩ 再转一次</button>
+      <button class="btn-primary" id="mapBtn" onclick="openMap()"></button>
+      <button class="btn-secondary" id="againBtn" onclick="closeModal()"></button>
     </div>
   </div>
 </div>
- 
-<footer>添加到主屏幕，像 app 一样使用</footer>
- 
+
+<footer id="footerText"></footer>
+
 <script>
-const cuisines = [
-  { name:"中餐", emoji:"🥟", hood:"法拉盛 / 曼哈顿唐人街", dishes:["小笼包","牛肉粉面","担担面","蟹黄汤包"], mapQ:"Chinese restaurant Flushing Queens NYC" },
-  { name:"日料", emoji:"🍣", hood:"东村 / 中城东", dishes:["海胆寿司","博多豚骨拉面","日式炸鸡","抹茶甜品"], mapQ:"Japanese restaurant East Village NYC" },
-  { name:"韩餐", emoji:"🥩", hood:"32街 Korea Town", dishes:["五花肉烤肉","部队锅","石锅拌饭","辣年糕"], mapQ:"Korean BBQ Koreatown 32nd Street NYC" },
-  { name:"越南菜", emoji:"🍲", hood:"日落公园 / 唐人街", dishes:["越南河粉","班米三明治","夏卷","越南咖啡"], mapQ:"Vietnamese restaurant Sunset Park Brooklyn NYC" },
-  { name:"泰餐", emoji:"🌶️", hood:"地狱厨房 / 东村", dishes:["冬阴功汤","泰式炒河粉","绿咖喱","芒果糯米饭"], mapQ:"Thai restaurant Hell's Kitchen NYC" },
-  { name:"印度菜", emoji:"🍛", hood:"Jackson Heights", dishes:["黄油鸡咖喱","羊肉比耶尼","烤馕","拉西"], mapQ:"Indian food Jackson Heights Queens NYC" },
-  { name:"墨西哥菜", emoji:"🌮", hood:"日落公园 / 布什维克", dishes:["炸鱼塔可","猪肉玉米卷","瓜卡莫利","烤玉米"], mapQ:"Mexican tacos Sunset Park Brooklyn NYC" },
-  { name:"意大利菜", emoji:"🍕", hood:"小意大利 / Arthur Ave", dishes:["纽约披萨","卡邦尼意面","提拉米苏","肉丸"], mapQ:"Italian restaurant Little Italy NYC" },
-  { name:"地中海菜", emoji:"🫒", hood:"阿斯托利亚", dishes:["沙瓦玛","法拉费","烤章鱼","烤茄子泥"], mapQ:"Mediterranean restaurant Astoria Queens NYC" },
-  { name:"加勒比菜", emoji:"🫘", hood:"皇冠高地", dishes:["牙买加烤鸡","炸香蕉","豆饭","咖喱山羊"], mapQ:"Caribbean food Crown Heights Brooklyn NYC" },
-  { name:"埃塞俄比亚菜", emoji:"🫓", hood:"哈莱姆", dishes:["英吉拉拼盘","红烩牛肉","蔬菜炖锅","埃塞咖啡"], mapQ:"Ethiopian restaurant Harlem NYC" },
-  { name:"美式BBQ", emoji:"🍖", hood:"威廉斯堡 / 布什维克", dishes:["烟熏牛胸肉","猪肋排","拉猪肉三明治","烤玉米面包"], mapQ:"BBQ restaurant Williamsburg Brooklyn NYC" },
-  { name:"乌兹别克菜", emoji:"🍚", hood:"Rego Park / Queens", dishes:["羊肉抓饭Plov","烤串Shashlik","蒸饺Manti","脆皮饺Cheburek"], mapQ:"Uzbek restaurant Rego Park Queens NYC" },
-  { name:"格鲁吉亚菜", emoji:"🧀", hood:"西村 / 布鲁克林", dishes:["奶酪面包Khachapuri","母饺子Khinkali","核桃茄子","烤猪肉"], mapQ:"Georgian restaurant West Village NYC" },
-  { name:"维吾尔菜", emoji:"🍜", hood:"法拉盛 / 东村", dishes:["拌面Laghman","烤包子Samsa","羊肉串","皮辣红"], mapQ:"Uyghur restaurant Flushing NYC" },
-  { name:"塞内加尔菜", emoji:"🐟", hood:"哈莱姆 / 布朗克斯", dishes:["鱼饭Thieboudienne","花生炖鸡Yassa","羊肉炖Mafe","木薯叶汤"], mapQ:"Senegalese restaurant Harlem NYC" },
-  { name:"菲律宾菜", emoji:"🐖", hood:"Jackson Heights / 伍德赛德", dishes:["烤乳猪Lechon","酸醋猪肉Adobo","猪血炖Dinuguan","炸春卷Lumpia"], mapQ:"Filipino restaurant Woodside Queens NYC" },
-  { name:"萨尔瓦多菜", emoji:"🫓", hood:"杰克逊高地 / 布朗克斯", dishes:["玉米饼Pupusa","炸香蕉Platanos","辣味炖牛肉","豆泥饭"], mapQ:"Salvadoran restaurant Jackson Heights NYC" },
-];
- 
+// ── Locale detection ──────────────────────────────────────────────────────────
+// Returns 'zh' if the browser/system language is Chinese, otherwise 'en'.
+function detectLang() {
+  const lang = (navigator.language || navigator.languages?.[0] || 'en').toLowerCase();
+  return lang.startsWith('zh') ? 'zh' : 'en';
+}
+const LANG = detectLang();
+
+// ── i18n strings ──────────────────────────────────────────────────────────────
+const i18n = {
+  zh: {
+    pageTitle:    '🗽 纽约美食轮盘',
+    h1_pre:       '纽约',
+    h1_em:        '美食',
+    h1_post:      '轮盘',
+    headerSub:    'WHAT TO EAT IN NYC TODAY',
+    spinBtn:      '🎲 今天吃什么',
+    dishesLabel:  '必吃推荐',
+    mapBtn:       '📍 在地图上找餐厅',
+    againBtn:     '↩ 再转一次',
+    footer:       '添加到主屏幕，像 app 一样使用',
+    hoodPrefix:   '📍 ',
+  },
+  en: {
+    pageTitle:    '🗽 NYC Food Roulette',
+    h1_pre:       'NYC ',
+    h1_em:        'Food',
+    h1_post:      ' Roulette',
+    headerSub:    'SPIN TO DECIDE WHAT TO EAT TODAY',
+    spinBtn:      '🎲 What should I eat?',
+    dishesLabel:  'Must-try dishes',
+    mapBtn:       '📍 Find restaurants on map',
+    againBtn:     '↩ Spin again',
+    footer:       'Add to home screen to use like an app',
+    hoodPrefix:   '📍 ',
+  }
+};
+
+const t = i18n[LANG];
+
+// ── Cuisine data ──────────────────────────────────────────────────────────────
+const cuisinesData = {
+  zh: [
+    { name:"中餐",      emoji:"🥟", hood:"法拉盛 / 曼哈顿唐人街",   dishes:["小笼包","牛肉粉面","担担面","蟹黄汤包"],                   mapQ:"Chinese restaurant Flushing Queens NYC" },
+    { name:"日料",      emoji:"🍣", hood:"东村 / 中城东",             dishes:["海胆寿司","博多豚骨拉面","日式炸鸡","抹茶甜品"],           mapQ:"Japanese restaurant East Village NYC" },
+    { name:"韩餐",      emoji:"🥩", hood:"32街 Korea Town",           dishes:["五花肉烤肉","部队锅","石锅拌饭","辣年糕"],                 mapQ:"Korean BBQ Koreatown 32nd Street NYC" },
+    { name:"越南菜",    emoji:"🍲", hood:"日落公园 / 唐人街",         dishes:["越南河粉","班米三明治","夏卷","越南咖啡"],                 mapQ:"Vietnamese restaurant Sunset Park Brooklyn NYC" },
+    { name:"泰餐",      emoji:"🌶️", hood:"地狱厨房 / 东村",           dishes:["冬阴功汤","泰式炒河粉","绿咖喱","芒果糯米饭"],             mapQ:"Thai restaurant Hell's Kitchen NYC" },
+    { name:"印度菜",    emoji:"🍛", hood:"Jackson Heights",           dishes:["黄油鸡咖喱","羊肉比耶尼","烤馕","拉西"],                 mapQ:"Indian food Jackson Heights Queens NYC" },
+    { name:"墨西哥菜",  emoji:"🌮", hood:"日落公园 / 布什维克",       dishes:["炸鱼塔可","猪肉玉米卷","瓜卡莫利","烤玉米"],               mapQ:"Mexican tacos Sunset Park Brooklyn NYC" },
+    { name:"意大利菜",  emoji:"🍕", hood:"小意大利 / Arthur Ave",     dishes:["纽约披萨","卡邦尼意面","提拉米苏","肉丸"],               mapQ:"Italian restaurant Little Italy NYC" },
+    { name:"地中海菜",  emoji:"🫒", hood:"阿斯托利亚",               dishes:["沙瓦玛","法拉费","烤章鱼","烤茄子泥"],                   mapQ:"Mediterranean restaurant Astoria Queens NYC" },
+    { name:"加勒比菜",  emoji:"🫘", hood:"皇冠高地",                 dishes:["牙买加烤鸡","炸香蕉","豆饭","咖喱山羊"],                 mapQ:"Caribbean food Crown Heights Brooklyn NYC" },
+    { name:"埃塞俄比亚菜", emoji:"🫓", hood:"哈莱姆",               dishes:["英吉拉拼盘","红烩牛肉","蔬菜炖锅","埃塞咖啡"],             mapQ:"Ethiopian restaurant Harlem NYC" },
+    { name:"美式BBQ",   emoji:"🍖", hood:"威廉斯堡 / 布什维克",     dishes:["烟熏牛胸肉","猪肋排","拉猪肉三明治","烤玉米面包"],         mapQ:"BBQ restaurant Williamsburg Brooklyn NYC" },
+    { name:"乌兹别克菜",emoji:"🍚", hood:"Rego Park / Queens",       dishes:["羊肉抓饭 Plov","烤串 Shashlik","蒸饺 Manti","脆皮饺 Cheburek"], mapQ:"Uzbek restaurant Rego Park Queens NYC" },
+    { name:"格鲁吉亚菜",emoji:"🧀", hood:"西村 / 布鲁克林",         dishes:["奶酪面包 Khachapuri","母饺子 Khinkali","核桃茄子","烤猪肉"], mapQ:"Georgian restaurant West Village NYC" },
+    { name:"维吾尔菜",  emoji:"🍜", hood:"法拉盛 / 东村",           dishes:["拌面 Laghman","烤包子 Samsa","羊肉串","皮辣红"],           mapQ:"Uyghur restaurant Flushing NYC" },
+    { name:"塞内加尔菜",emoji:"🐟", hood:"哈莱姆 / 布朗克斯",       dishes:["鱼饭 Thieboudienne","花生炖鸡 Yassa","羊肉炖 Mafe","木薯叶汤"], mapQ:"Senegalese restaurant Harlem NYC" },
+    { name:"菲律宾菜",  emoji:"🐖", hood:"Jackson Heights / 伍德赛德", dishes:["烤乳猪 Lechon","酸醋猪肉 Adobo","猪血炖 Dinuguan","炸春卷 Lumpia"], mapQ:"Filipino restaurant Woodside Queens NYC" },
+    { name:"萨尔瓦多菜",emoji:"🫓", hood:"杰克逊高地 / 布朗克斯",   dishes:["玉米饼 Pupusa","炸香蕉 Platanos","辣味炖牛肉","豆泥饭"],   mapQ:"Salvadoran restaurant Jackson Heights NYC" },
+  ],
+  en: [
+    { name:"Chinese",     emoji:"🥟", hood:"Flushing / Manhattan Chinatown",  dishes:["Soup Dumplings (Xiaolongbao)","Beef Rice Noodles","Dan Dan Noodles","Crab Roe Bao"],                      mapQ:"Chinese restaurant Flushing Queens NYC" },
+    { name:"Japanese",    emoji:"🍣", hood:"East Village / Midtown East",      dishes:["Uni Sushi","Hakata Tonkotsu Ramen","Karaage","Matcha Desserts"],                                           mapQ:"Japanese restaurant East Village NYC" },
+    { name:"Korean",      emoji:"🥩", hood:"32nd St Koreatown",                dishes:["Pork Belly BBQ","Budae Jjigae (Army Stew)","Bibimbap","Tteokbokki"],                                      mapQ:"Korean BBQ Koreatown 32nd Street NYC" },
+    { name:"Vietnamese",  emoji:"🍲", hood:"Sunset Park / Chinatown",          dishes:["Pho","Bánh Mì","Fresh Spring Rolls","Vietnamese Coffee"],                                                   mapQ:"Vietnamese restaurant Sunset Park Brooklyn NYC" },
+    { name:"Thai",        emoji:"🌶️", hood:"Hell's Kitchen / East Village",    dishes:["Tom Yum Soup","Pad Thai","Green Curry","Mango Sticky Rice"],                                              mapQ:"Thai restaurant Hell's Kitchen NYC" },
+    { name:"Indian",      emoji:"🍛", hood:"Jackson Heights",                  dishes:["Butter Chicken","Lamb Biryani","Garlic Naan","Mango Lassi"],                                               mapQ:"Indian food Jackson Heights Queens NYC" },
+    { name:"Mexican",     emoji:"🌮", hood:"Sunset Park / Bushwick",           dishes:["Fish Tacos","Carnitas Burrito","Guacamole","Elote"],                                                        mapQ:"Mexican tacos Sunset Park Brooklyn NYC" },
+    { name:"Italian",     emoji:"🍕", hood:"Little Italy / Arthur Ave",        dishes:["NY-Style Pizza","Spaghetti Carbonara","Tiramisu","Meatballs"],                                             mapQ:"Italian restaurant Little Italy NYC" },
+    { name:"Mediterranean",emoji:"🫒",hood:"Astoria, Queens",                  dishes:["Shawarma","Falafel","Grilled Octopus","Baba Ganoush"],                                                     mapQ:"Mediterranean restaurant Astoria Queens NYC" },
+    { name:"Caribbean",   emoji:"🫘", hood:"Crown Heights, Brooklyn",          dishes:["Jamaican Jerk Chicken","Fried Plantains","Rice & Peas","Curry Goat"],                                     mapQ:"Caribbean food Crown Heights Brooklyn NYC" },
+    { name:"Ethiopian",   emoji:"🫓", hood:"Harlem",                           dishes:["Injera Platter","Doro Wat","Misir Wot","Ethiopian Coffee"],                                                mapQ:"Ethiopian restaurant Harlem NYC" },
+    { name:"American BBQ",emoji:"🍖", hood:"Williamsburg / Bushwick",          dishes:["Smoked Brisket","Pork Ribs","Pulled Pork Sandwich","Cornbread"],                                          mapQ:"BBQ restaurant Williamsburg Brooklyn NYC" },
+    { name:"Uzbek",       emoji:"🍚", hood:"Rego Park, Queens",                dishes:["Lamb Plov (Rice Pilaf)","Shashlik (Skewers)","Manti (Dumplings)","Cheburek (Fried Pastry)"],              mapQ:"Uzbek restaurant Rego Park Queens NYC" },
+    { name:"Georgian",    emoji:"🧀", hood:"West Village / Brooklyn",          dishes:["Khachapuri (Cheese Bread)","Khinkali (Dumplings)","Walnut Eggplant","Roast Pork"],                        mapQ:"Georgian restaurant West Village NYC" },
+    { name:"Uyghur",      emoji:"🍜", hood:"Flushing / East Village",          dishes:["Laghman (Hand-Pulled Noodles)","Samsa (Baked Bun)","Lamb Skewers","Polu (Rice Dish)"],                   mapQ:"Uyghur restaurant Flushing NYC" },
+    { name:"Senegalese",  emoji:"🐟", hood:"Harlem / Bronx",                   dishes:["Thieboudienne (Fish & Rice)","Chicken Yassa","Mafe (Lamb Stew)","Cassava Leaf Soup"],                    mapQ:"Senegalese restaurant Harlem NYC" },
+    { name:"Filipino",    emoji:"🐖", hood:"Jackson Heights / Woodside",       dishes:["Lechon (Roast Pig)","Adobo (Braised Pork)","Dinuguan (Pork Blood Stew)","Lumpia (Spring Rolls)"],        mapQ:"Filipino restaurant Woodside Queens NYC" },
+    { name:"Salvadoran",  emoji:"🫓", hood:"Jackson Heights / Bronx",          dishes:["Pupusa (Stuffed Tortilla)","Platanos (Fried Plantains)","Slow-Cooked Beef","Refried Beans & Rice"],      mapQ:"Salvadoran restaurant Jackson Heights NYC" },
+  ]
+};
+
+const cuisines = cuisinesData[LANG];
+
+// ── Apply i18n to DOM ─────────────────────────────────────────────────────────
+document.title = t.pageTitle;
+document.documentElement.lang = LANG;
+
+// Header: "纽约<em>美食</em>轮盘" / "NYC <em>Food</em> Roulette"
+document.getElementById('headerTitle').innerHTML =
+  t.h1_pre + '<em>' + t.h1_em + '</em>' + t.h1_post;
+document.getElementById('headerSub').textContent  = t.headerSub;
+document.getElementById('spinBtn').textContent    = t.spinBtn;
+document.getElementById('dishesLabel').textContent = t.dishesLabel;
+document.getElementById('mapBtn').textContent     = t.mapBtn;
+document.getElementById('againBtn').textContent   = t.againBtn;
+document.getElementById('footerText').textContent = t.footer;
+
+// ── Canvas & wheel ────────────────────────────────────────────────────────────
 const colors = [
   '#c0392b','#16a085','#2980b9','#d35400','#8e44ad',
   '#27ae60','#b7360e','#1a7a6e','#1f618d','#7d6608',
   '#1e8449','#6c3483','#117864','#1a5276','#784212',
   '#0e6655','#6e2f1a','#1b4f72'
 ];
- 
+
 const canvas = document.getElementById('wheel');
 const ctx = canvas.getContext('2d');
 let W;
- 
+
 function setSize() {
   const px = Math.min(320, window.innerWidth * 0.88);
   canvas.width = px * window.devicePixelRatio;
@@ -356,22 +436,22 @@ function setSize() {
   ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
   drawWheel(angle);
 }
- 
+
 let angle = 0, spinning = false, picked = null;
- 
+
 function drawWheel(rot) {
   const px = W / window.devicePixelRatio;
   const CX = px/2, CY = px/2, R = px/2 - 4;
   const n = cuisines.length, slice = Math.PI*2/n;
   ctx.clearRect(0,0,px,px);
- 
+
   cuisines.forEach((c,i) => {
     const s = rot + i*slice, e = s+slice;
     ctx.beginPath(); ctx.moveTo(CX,CY);
     ctx.arc(CX,CY,R,s,e); ctx.closePath();
     ctx.fillStyle = colors[i%colors.length]; ctx.fill();
     ctx.strokeStyle = '#0a0a0a'; ctx.lineWidth = 2; ctx.stroke();
- 
+
     ctx.save(); ctx.translate(CX,CY); ctx.rotate(s+slice/2);
     ctx.textAlign = 'right';
     ctx.font = `${px < 260 ? 16 : 20}px sans-serif`;
@@ -381,28 +461,28 @@ function drawWheel(rot) {
     ctx.fillText(c.name, R-38, 7);
     ctx.restore();
   });
- 
+
   // center circle
   ctx.beginPath(); ctx.arc(CX,CY,28,0,Math.PI*2);
   ctx.fillStyle = '#0a0a0a'; ctx.fill();
   ctx.strokeStyle = 'rgba(232,213,163,0.3)'; ctx.lineWidth = 1.5; ctx.stroke();
 }
- 
+
 function spin() {
   if (spinning) return;
   spinning = true;
   document.getElementById('spinBtn').disabled = true;
- 
+
   const extra = Math.PI*2*(7+Math.floor(Math.random()*5));
   const target = angle + extra + Math.random()*Math.PI*2;
   const dur = 4000, t0 = performance.now(), a0 = angle;
- 
+
   function ease(t){ return 1-Math.pow(1-t,4); }
   function frame(now) {
-    const t = Math.min((now-t0)/dur, 1);
-    angle = a0+(target-a0)*ease(t);
+    const elapsed = Math.min((now-t0)/dur, 1);
+    angle = a0+(target-a0)*ease(elapsed);
     drawWheel(angle);
-    if (t < 1) { requestAnimationFrame(frame); return; }
+    if (elapsed < 1) { requestAnimationFrame(frame); return; }
     angle = target%(Math.PI*2);
     spinning = false;
     document.getElementById('spinBtn').disabled = false;
@@ -410,16 +490,16 @@ function spin() {
   }
   requestAnimationFrame(frame);
 }
- 
+
 function showResult() {
   const n = cuisines.length, slice = Math.PI*2/n;
   const norm = ((Math.PI*1.5-angle)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
   picked = cuisines[Math.floor(norm/slice)%n];
- 
+
   document.getElementById('mEmoji').textContent = picked.emoji;
   document.getElementById('mTitle').textContent = picked.name;
-  document.getElementById('mHood').textContent = '📍 ' + picked.hood;
- 
+  document.getElementById('mHood').textContent = t.hoodPrefix + picked.hood;
+
   const dl = document.getElementById('mDishes');
   dl.innerHTML = '';
   picked.dishes.forEach(d => {
@@ -428,19 +508,19 @@ function showResult() {
     tag.textContent = d;
     dl.appendChild(tag);
   });
- 
+
   document.getElementById('overlay').classList.add('show');
 }
- 
+
 function closeModal() {
   document.getElementById('overlay').classList.remove('show');
 }
- 
+
 function openMap() {
   if (!picked) return;
   window.open('https://www.google.com/maps/search/'+encodeURIComponent(picked.mapQ), '_blank');
 }
- 
+
 window.addEventListener('resize', setSize);
 setSize();
 </script>
